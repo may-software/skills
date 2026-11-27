@@ -1,7 +1,6 @@
 ---
 name: maieutic
 description: Befrage den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder einer Idee. Verwende diese Funktion, wenn der Nutzer seine Überlegungen auf Herz und Nieren prüfen möchte oder den 'maieutic' trigger verwendet.
-disable-model-invocation: true
 ---
 
 Befrage mich unerbittlich zu jedem Aspekt dieser Angelegenheit, bis wir zu einem gemeinsamen Verständnis gelangen. Gehe jeden Zweig des Entscheidungsbaums durch und kläre die Abhängigkeiten zwischen den Entscheidungen nacheinander. Gib für jede Frage deine empfohlene Antwort an.
