@@ -1,6 +1,10 @@
 {
   "name": "may-software-marketplace",
   "owner": { "name": "Maximilian May" },
+   "metadata": {
+    "description": "Marketplace für die gesammelten Skills von May Software",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "may-software-skills",
