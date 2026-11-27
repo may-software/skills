@@ -1,0 +1,11 @@
+{
+  "name": "may-software-marketplace",
+  "owner": { "name": "Maximilian May" },
+  "plugins": [
+    {
+      "name": "may-software-skills",
+      "source": "./plugins/may-software-skills",
+      "description": "Die gesammelten Skills von May Software"
+    }
+  ]
+}
