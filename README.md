@@ -1,2 +1,82 @@
-# skills
-Claude AI Skills
+# May Software Skills
+
+Dieses Repo ist ein Claude-Code-Marketplace namens `may-software-marketplace`. Es enthält das Plugin `may-software-skills`, das die gesammelten Skills von May Software bündelt (aktuell: `maieutic`). Wer das Plugin einmal installiert, hat die Skills in allen Projekten.
+
+## Installation
+
+Die Befehle laufen in einem normalen Terminal (PowerShell, cmd, bash). Voraussetzung ist eine installierte Claude-Code-CLI (`claude --version`).
+
+1. Marketplace hinzufügen:
+
+   ```powershell
+   claude plugin marketplace add maxmay1994/skills
+   ```
+
+2. Plugin installieren:
+
+   ```powershell
+   claude plugin install may-software-skills@may-software-marketplace
+   ```
+
+3. Prüfen, ob das Plugin aktiv ist:
+
+   ```powershell
+   claude plugin list
+   ```
+
+4. Eine neue Claude-Code-Session starten. Die Skills erscheinen dann als `may-software-skills:<skill>`, z. B. `/may-software-skills:maieutic`.
+
+In der Claude-Code-CLI selbst gehen auch die Slash-Befehle `/plugin marketplace add …` und `/plugin install …`. Jeder Befehl wird einzeln abgeschickt. In der Desktop-App öffnet `/plugin` nur den Einstellungsdialog, dort also die Terminal-Befehle oben nutzen.
+
+## Automatisch fürs Team
+
+Soll jedes Teammitglied das Plugin in einem bestimmten Projekt bekommen, kommt dieser Block in die `.claude/settings.json` des Projekts. Beim Öffnen des Projekts bietet Claude Code Marketplace und Plugin dann zur Installation an.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "may-software-marketplace": {
+      "source": { "source": "github", "repo": "maxmay1994/skills" }
+    }
+  },
+  "enabledPlugins": {
+    "may-software-skills@may-software-marketplace": true
+  }
+}
+```
+
+## Neue Skills und Updates
+
+Eine neue Skill ist ein Ordner mit einer `SKILL.md` unter `plugins/may-software-skills/skills/`. Der Ordner `plugins/` liegt im Repo-Root, nicht in `.claude-plugin/`.
+
+```
+skills/                              ← Repo-Root
+├── .claude-plugin/
+│   └── marketplace.json
+├── plugins/
+│   └── may-software-skills/
+│       ├── .claude-plugin/plugin.json
+│       └── skills/
+│           └── maieutic/SKILL.md
+└── README.md
+```
+
+Jede `SKILL.md` beginnt mit `name` und `description` im Frontmatter. Die `description` sagt, was die Skill tut und wann Claude sie verwenden soll.
+
+1. Skill anlegen oder ändern.
+2. `version` in `plugin.json` erhöhen.
+3. Lokal prüfen mit `claude plugin validate .`, dann committen und pushen.
+4. Auf jedem Rechner aktualisieren und danach eine neue Session starten:
+
+   ```powershell
+   claude plugin marketplace update may-software-marketplace
+   ```
+
+## Fehlerbehebung
+
+| Meldung / Verhalten | Ursache | Lösung |
+| --- | --- | --- |
+| `/plugin …` öffnet nur die Einstellungen | Die Desktop-App nimmt bei `/plugin` keine Argumente an | Die `claude plugin …`-Befehle im Terminal ausführen |
+| `Source path does not exist: …\plugins\may-software-skills` | `plugins/` liegt im Repo nicht im Root (z. B. in `.claude-plugin/`) | `plugins/` in den Repo-Root verschieben, pushen, `claude plugin marketplace update may-software-marketplace` |
+| `No marketplace description provided` | `marketplace.json` hat keine Beschreibung | `"metadata": { "description": "…" }` ergänzen |
+| Skill erscheint nicht | Die laufende Session hat das Plugin noch nicht geladen | Neue Session starten, `claude plugin list` prüfen |
