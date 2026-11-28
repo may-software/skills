@@ -9,7 +9,7 @@ Die Befehle laufen in einem normalen Terminal (PowerShell, cmd, bash). Vorausset
 1. Marketplace hinzufügen:
 
    ```powershell
-   claude plugin marketplace add maxmay1994/skills
+   claude plugin marketplace add may-software/skills
    ```
 
 2. Plugin installieren:
@@ -36,7 +36,7 @@ Soll jedes Teammitglied das Plugin in einem bestimmten Projekt bekommen, kommt d
 {
   "extraKnownMarketplaces": {
     "may-software-marketplace": {
-      "source": { "source": "github", "repo": "maxmay1994/skills" }
+      "source": { "source": "github", "repo": "may-software/skills" }
     }
   },
   "enabledPlugins": {
