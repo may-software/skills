@@ -1,6 +1,13 @@
 # May Software Skills
 
-Dieses Repo ist ein Claude-Code-Marketplace namens `may-software-marketplace`. Es enthält das Plugin `may-software-skills`, das die gesammelten Skills von May Software bündelt (aktuell: `maieutic`). Wer das Plugin einmal installiert, hat die Skills in allen Projekten.
+Dieses Repo ist ein Claude-Code-Marketplace namens `may-software-marketplace`. Es enthält das Plugin `may-software-skills`, das die gesammelten Skills von May Software bündelt (aktuell: `maieutic` und `domain-modeling`). Wer das Plugin einmal installiert, hat die Skills in allen Projekten.
+
+## Skills
+
+| Skill | Zweck |
+| --- | --- |
+| `maieutic` | Befragt den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder einer Idee, um die Überlegungen auf Herz und Nieren zu prüfen. |
+| `domain-modeling` | Baut und verfeinert das Domänenmodell eines Projekts: hinterfragt Begriffe, prüft sie an Grenzfall-Szenarien und hält das Glossar (`docs/GLOSSARY.md`) sowie Architekturentscheidungen (`docs/adr/`) fest. |
 
 ## Installation
 
@@ -57,6 +64,7 @@ skills/                              ← Repo-Root
 │   └── may-software-skills/
 │       ├── .claude-plugin/plugin.json
 │       └── skills/
+│           ├── domain-modeling/SKILL.md
 │           └── maieutic/SKILL.md
 └── README.md
 ```
