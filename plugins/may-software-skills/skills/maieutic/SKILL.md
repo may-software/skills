@@ -7,3 +7,5 @@ Befrage mich unerbittlich zu jedem Aspekt dieser Angelegenheit, bis wir zu einem
 Stelle die Fragen nacheinander und warte auf Rückmeldung zu jeder Frage, bevor du fortfährst. Mehrere Fragen gleichzeitig zu stellen, ist verwirrend.
 Wenn sich eine *Tatsache* durch Erkundung der Umgebung (Dateisystem, Tools usw.) herausfinden lässt, recherchiere sie selbst, anstatt mich zu fragen. Die *Entscheidungen* liegen jedoch bei mir – lege mir jede einzelne vor und warte auf meine Antwort.
 Handle nicht, bevor ich bestätige, dass wir ein gemeinsames Verständnis erreicht haben.
+
+Rufe zusätzlich den Skill "domain-modeling" auf.
