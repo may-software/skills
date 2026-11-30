@@ -72,13 +72,33 @@ skills/                              ← Repo-Root
 Jede `SKILL.md` beginnt mit `name` und `description` im Frontmatter. Die `description` sagt, was die Skill tut und wann Claude sie verwenden soll.
 
 1. Skill anlegen oder ändern.
-2. `version` in `plugin.json` erhöhen.
+2. `version` in `plugin.json` und `marketplace.json` erhöhen.
 3. Lokal prüfen mit `claude plugin validate .`, dann committen und pushen.
-4. Auf jedem Rechner aktualisieren und danach eine neue Session starten:
+4. Auf jedem Rechner das Update ausführen (siehe unten).
+
+## Plugin aktualisieren
+
+Sobald eine neue Version gepusht ist, wird sie auf jedem Rechner so übernommen:
+
+1. Marketplace neu einlesen, damit Claude Code die neue Version vom Repo holt:
 
    ```powershell
    claude plugin marketplace update may-software-marketplace
    ```
+
+2. Falls das Plugin danach noch die alte Version zeigt, es direkt aktualisieren:
+
+   ```powershell
+   claude plugin update may-software-skills@may-software-marketplace
+   ```
+
+3. Prüfen, ob die neue Version aktiv ist:
+
+   ```powershell
+   claude plugin list
+   ```
+
+4. Eine neue Claude-Code-Session starten. `/reload-plugins` reicht nicht: Es lädt nur die bereits installierte Version neu und holt keine neue vom Repo.
 
 ## Fehlerbehebung
 
@@ -88,3 +108,4 @@ Jede `SKILL.md` beginnt mit `name` und `description` im Frontmatter. Die `descri
 | `Source path does not exist: …\plugins\may-software-skills` | `plugins/` liegt im Repo nicht im Root (z. B. in `.claude-plugin/`) | `plugins/` in den Repo-Root verschieben, pushen, `claude plugin marketplace update may-software-marketplace` |
 | `No marketplace description provided` | `marketplace.json` hat keine Beschreibung | `"metadata": { "description": "…" }` ergänzen |
 | Skill erscheint nicht | Die laufende Session hat das Plugin noch nicht geladen | Neue Session starten, `claude plugin list` prüfen |
+| Nach dem Update ist noch die alte Version aktiv | `version` wurde nicht erhöht oder der Marketplace nicht neu eingelesen | `version` erhöhen und pushen, dann die Schritte unter „Plugin aktualisieren“ ausführen |
