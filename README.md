@@ -1,6 +1,6 @@
 # May Software Skills
 
-Dieses Repo ist ein Claude-Code-Marketplace namens `may-software-marketplace`. Es enthält das Plugin `may-software-skills`, das die gesammelten Skills von May Software bündelt (aktuell: `maieutic` und `domain-modeling`). Wer das Plugin einmal installiert, hat die Skills in allen Projekten.
+Dieses Repo ist ein Claude-Code-Marketplace namens `may-software-marketplace`. Es enthält das Plugin `may-software-skills`, das die gesammelten Skills von May Software bündelt (aktuell: `maieutic`, `domain-modeling`, `write-spec` und `write-user-stories`). Wer das Plugin einmal installiert, hat die Skills in allen Projekten.
 
 ## Skills
 
@@ -8,6 +8,10 @@ Dieses Repo ist ein Claude-Code-Marketplace namens `may-software-marketplace`. E
 | --- | --- |
 | `maieutic` | Befragt den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder einer Idee, um die Überlegungen auf Herz und Nieren zu prüfen. |
 | `domain-modeling` | Baut und verfeinert das Domänenmodell eines Projekts: hinterfragt Begriffe, prüft sie an Grenzfall-Szenarien und hält das Glossar (`docs/GLOSSARY.md`) sowie Architekturentscheidungen (`docs/adr/`) fest. |
+| `write-spec` | Fasst die aktuelle Konversation ohne weitere Rückfragen zu einer Spezifikation zusammen (Begriffe aus dem Glossar, ADRs beachtet, Test-Schnittstellen skizziert) und legt sie unter `docs/` ab. |
+| `write-user-stories` | Schneidet eine Spezifikation, einen Plan oder die aktuelle Konversation in Tracer-Bullet-User-Stories (vertikale Schnitte) mit Abhängigkeiten und veröffentlicht sie im konfigurierten Projektmanagement-Tool. |
+
+`write-spec` und `write-user-stories` setzen `disable-model-invocation: true`: Claude startet sie nicht von selbst, sie laufen nur per Slash-Befehl, z. B. `/may-software-skills:write-spec`.
 
 ## Installation
 
@@ -65,7 +69,9 @@ skills/                              ← Repo-Root
 │       ├── .claude-plugin/plugin.json
 │       └── skills/
 │           ├── domain-modeling/SKILL.md
-│           └── maieutic/SKILL.md
+│           ├── maieutic/SKILL.md
+│           ├── write-spec/SKILL.md
+│           └── write-user-stories/SKILL.md
 └── README.md
 ```
 
